@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matigsalug_dictionary/about_dictionary.dart';
 import 'package:matigsalug_dictionary/dictionary.dart';
@@ -192,7 +192,7 @@ void main() {
     );
     await tester.tap(find.text('About'));
     await tester.pumpAndSettle();
-    expect(find.text('0.5'), findsOneWidget);
+    expect(find.text('0.5.1'), findsOneWidget);
     expect(find.text('10,225 entries'), findsOneWidget);
     expect(find.text('Main dictionary: 7,197 entries'), findsOneWidget);
     expect(find.text('Student dictionary: 3,028 entries'), findsOneWidget);

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.1 (build 7) — unreleased
+
+- Fix an error when a result was tapped before the list had caught up with
+  typing. The tapped entry now opens.
+- Make Ctrl+F focus search at launch and after choosing an entry on desktop.
+- Save theme and linguistic-detail choices between launches. Switching the theme
+  back to the device's own brightness makes the app follow the device again.
+- Show the full version number in About.
+- Build with Flutter 3.50.4 and use the separate `material_ui` package, which
+  replaces Flutter's deprecated built-in Material library.
+- Prepare photos with Pillow 13.0.0 for its security fixes. Four photos were
+  re-encoded; dictionary entries and photo matching are unchanged.
+- Update Dart packages, GitHub Actions and Android build tools (Gradle 9.5.0,
+  Android Gradle Plugin 9.3.1, Kotlin 2.4.20).
+
 ## 0.5.0 (build 6) — 2026-10-21
 
 First Flutter prerelease of Matigsalug Dictionary, prioritising Android with

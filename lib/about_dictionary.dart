@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'dictionary.dart';
 import 'dictionary_style.dart';
 
-const appDisplayVersion = '0.5';
+const appDisplayVersion = '0.5.1';
 typedef WebsiteOpener = Future<bool> Function(Uri);
 
 Future<bool> openWebsite(Uri uri) =>

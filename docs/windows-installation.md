@@ -4,8 +4,8 @@ This preview is for Windows 10 or 11 on a 64-bit Intel or AMD computer (x64).
 The ZIP includes the dictionary, photos, Flutter libraries and Microsoft Visual
 C++ runtime DLLs. You do not need Docker, Flutter or Visual Studio to use it.
 
-1. Download `matigsalug-dictionary-0.5.0-windows-x64.zip` from the release page:
-   https://github.com/MALACAI-org/Matigsalug-dictionary-app/releases/tag/v0.5.0
+1. Download `matigsalug-dictionary-0.5.1-windows-x64.zip` from the release page:
+   https://github.com/MALACAI-org/Matigsalug-dictionary-app/releases/tag/v0.5.1
 2. Right-click the ZIP and choose **Extract All**. Choose a folder you want to
    keep, such as `Documents\Matigsalug Dictionary`.
 3. Open the extracted folder and double-click `matigsalug_dictionary.exe`.
@@ -31,4 +31,4 @@ To update, close the app, extract the new complete ZIP into a new folder, and
 point your shortcut at the new executable. To uninstall, close the app and
 delete its folder and shortcut. No separate installer is used for this preview.
 
-Theme and linguistic-detail choices currently last for the app session.
+Theme and linguistic-detail choices are saved for your Windows account.
