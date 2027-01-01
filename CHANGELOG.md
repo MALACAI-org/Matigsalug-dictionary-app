@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.5.1 (build 7) — unreleased
+## 0.5.1 (build 7) — 2027-01-02
+
+Released to Google Play's internal testing track.
 
 - Fix an error when a result was tapped before the list had caught up with
   typing. The tapped entry now opens.
@@ -19,7 +21,7 @@
 
 First Flutter prerelease of Matigsalug Dictionary, prioritising Android with
 Ubuntu and Windows desktop targets. Submitted to Google Play's internal testing
-track; review and rollout status remain in Play Console. Version 0.5 is retained
+track, then to production on 2026-10-26. Version 0.5 is retained
 while testing and improving the app.
 
 ### Dictionary and reading

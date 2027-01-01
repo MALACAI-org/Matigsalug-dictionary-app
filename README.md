@@ -3,9 +3,10 @@
 An offline Flutter dictionary for Android, with Linux (Ubuntu) and Windows
 desktop targets. Android is the first release priority.
 
-Version **0.5.1 (build 7)** is in preparation. Version 0.5.0 (build 6) was the
-first Flutter prerelease and was submitted to Google Play's internal testing
-track. Submission does not indicate approval or public availability. Downloads and release details are available under
+Version **0.5.1 (build 7)** has been on Google Play's internal testing track since
+2 January 2027. Version 0.5.0 (build 6), the first Flutter release, has been
+publicly available on Google Play since 26 October 2026. Downloads and release
+details are available under
 [GitHub Releases](https://github.com/MALACAI-org/Matigsalug-dictionary-app/releases)
 and in [CHANGELOG.md](CHANGELOG.md).
 
@@ -300,11 +301,16 @@ joined meanings, exact links, ambiguous choices, return navigation and text scal
 Build 6 passed all 34 Flutter checks and an Android emulator upgrade from build 5;
 linked-word choices and Back navigation were also verified in airplane mode.
 
+Version 0.5.1 passed 36 Flutter and 15 Python checks. On an Android 16 emulator
+the signed APK installed over the released build 6, opened and searched in
+airplane mode, and kept the chosen theme after a restart.
+
 Before promoting a build to public production, test on Android hardware and
 test updating an installation of
 the published app, confirm settings migration needs, review entry rendering
 with speakers, and complete the Play listing, privacy/data-safety and content
-rating declarations. Audio and polished desktop installers are subsequent work. The project does not yet include production signing keys.
+rating declarations. Audio and polished desktop installers are subsequent work.
+The project does not include production signing keys.
 Signing passwords, keystores, `android/key.properties`, and local Play App
 Signing enrollment files are excluded from Git and release downloads. In
 particular, keep `play-signing/`, `pepk.jar`, and `encryption_public_key.pem`
