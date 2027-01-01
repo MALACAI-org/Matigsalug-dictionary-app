@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 String formatCount(int count) => count.toString().replaceAllMapped(
   RegExp(r'(\d)(?=(\d{3})+$)'),

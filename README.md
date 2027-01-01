@@ -3,9 +3,9 @@
 An offline Flutter dictionary for Android, with Linux (Ubuntu) and Windows
 desktop targets. Android is the first release priority.
 
-Version **0.5.0 (build 6)** is the first Flutter prerelease and has been submitted
-to Google Play's internal testing track. Submission does not indicate approval
-or public availability. Downloads and release details are available under
+Version **0.5.1 (build 7)** is in preparation. Version 0.5.0 (build 6) was the
+first Flutter prerelease and was submitted to Google Play's internal testing
+track. Submission does not indicate approval or public availability. Downloads and release details are available under
 [GitHub Releases](https://github.com/MALACAI-org/Matigsalug-dictionary-app/releases)
 and in [CHANGELOG.md](CHANGELOG.md).
 
@@ -18,7 +18,8 @@ with separate palettes for light and dark mode. The entry-page linguistic switch
 changes between the normal reading view and the detailed field-by-field layout,
 including word forms, affixes, case frames, semantic categories and word history.
 It shows how many extra fields are available. The choice is shared with the main
-menu.
+menu. Theme and linguistic-detail choices are saved on the device. Switching the
+theme back to the device's own brightness makes the app follow the device again.
 
 On a phone, swipe left/right or use the previous/next buttons to move through
 the current filtered results, including results beyond the first 100 displayed
@@ -58,7 +59,7 @@ word lookup, not automatic identification of the intended sense in a sentence.
 ## Development
 
 Install the stable Flutter SDK and run `flutter doctor`. The project requires
-Flutter 3.47.7 / Dart 3.13.5 or newer. CI pins Flutter 3.47.7; retain the committed
+Flutter 3.50.4 / Dart 3.14.4 or newer. CI pins Flutter 3.50.4; retain the committed
 dependency lockfile when reproducing a build. Android SDK 36 and command-line tools are
 required for Android. Linux builds also need Clang, CMake, Ninja, pkg-config and
 GTK 3 development libraries. Windows builds need Windows and Visual Studio's
@@ -189,7 +190,7 @@ To render phone and desktop previews using the bundled dictionary, run
 
 ## Ubuntu installation
 
-For a release download, extract `matigsalug-dictionary-0.5.0-linux-x64.tar.gz`
+For a release download, extract `matigsalug-dictionary-0.5.1-linux-x64.tar.gz`
 and run `matigsalug_dictionary` inside the extracted folder. Keep its `data/`
 and `lib/` folders alongside the executable. The archive includes its own
 installation notes. This x64 build was produced on Ubuntu 26.04; compatibility
@@ -243,8 +244,8 @@ alone does not update the installed copy.
 
 ## Windows installation
 
-Download `matigsalug-dictionary-0.5.0-windows-x64.zip` from
-[the release page](https://github.com/MALACAI-org/Matigsalug-dictionary-app/releases/tag/v0.5.0).
+Download `matigsalug-dictionary-0.5.1-windows-x64.zip` from
+[the release page](https://github.com/MALACAI-org/Matigsalug-dictionary-app/releases/tag/v0.5.1).
 Right-click it, choose **Extract All**, and open `matigsalug_dictionary.exe`
 inside the extracted folder. Keep all DLLs and the `data` folder alongside the
 executable. This x64 preview includes the required Microsoft runtime libraries;
@@ -269,7 +270,7 @@ The original MLCA signing certificate has SHA-256 fingerprint
 `73767c2788ae2d300cb6427809645efeb15fb0436b91ecf6204739dd230905f2`.
 The local key supplied for this migration matches that certificate; the keystore
 remains outside this repository. Local signing configuration is not committed.
-The current development version is `0.5.0+6` (shown as `0.5` in About).
+The current development version is `0.5.1+7` (shown as `0.5.1` in About).
 The internal build number increases with each test release so this APK can
 update earlier 0.5 and 1.0.0 test builds. Before publishing, it must exceed every
 version already uploaded to the old listing.
@@ -303,9 +304,7 @@ Before promoting a build to public production, test on Android hardware and
 test updating an installation of
 the published app, confirm settings migration needs, review entry rendering
 with speakers, and complete the Play listing, privacy/data-safety and content
-rating declarations. Theme and linguistic-detail choices currently last for
-the app session. Audio, persistent preferences and polished desktop installers
-are subsequent work. The project does not yet include production signing keys.
+rating declarations. Audio and polished desktop installers are subsequent work. The project does not yet include production signing keys.
 Signing passwords, keystores, `android/key.properties`, and local Play App
 Signing enrollment files are excluded from Git and release downloads. In
 particular, keep `play-signing/`, `pepk.jar`, and `encryption_public_key.pem`

@@ -1,6 +1,7 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matigsalug_dictionary/dictionary.dart';
 import 'package:matigsalug_dictionary/main.dart';
@@ -77,5 +78,54 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsOneWidget);
+  });
+
+  testWidgets('tapping a result before the search updates opens that entry', (
+    tester,
+  ) async {
+    await openApp(tester, const Size(390, 844));
+    await tester.enterText(find.byType(TextField), 'zzzz');
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.byType(ListTile).first);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(EntryReader), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Results · 0 entries'), findsOneWidget);
+  });
+
+  Future<void> pressCtrlF(WidgetTester tester) async {
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+  }
+
+  bool searchFocused(WidgetTester tester) => tester
+      .widget<TextField>(find.byType(TextField, skipOffstage: false))
+      .focusNode!
+      .hasFocus;
+
+  testWidgets('Ctrl+F focuses search at launch and after choosing an entry', (
+    tester,
+  ) async {
+    await openApp(tester, const Size(1200, 800));
+    expect(searchFocused(tester), isFalse);
+    await pressCtrlF(tester);
+    expect(searchFocused(tester), isTrue);
+    await tester.tap(find.byType(ListTile).first);
+    await tester.pumpAndSettle();
+    expect(searchFocused(tester), isFalse);
+    await pressCtrlF(tester);
+    expect(searchFocused(tester), isTrue);
+  });
+
+  testWidgets('Ctrl+F leaves an open entry page alone', (tester) async {
+    await openApp(tester, const Size(390, 844));
+    await tester.tap(find.byType(ListTile).first);
+    await tester.pumpAndSettle();
+    await pressCtrlF(tester);
+    expect(searchFocused(tester), isFalse);
   });
 }
